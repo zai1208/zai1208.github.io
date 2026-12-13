@@ -234,6 +234,7 @@
     <div id="toolbar">
       <span class="brand">3DSVG STUDIO</span>
       <button id="btn-open" title="Open .3dsvg file from disk">Open</button>
+      <button id="btn-sample" title="Load a rigged mecha example">Sample</button>
       <button id="btn-save" class="primary" title="Save directly to disk (Ctrl+S)">Save</button>
       <select id="new-shape-type" title="Shape to add">
         <option value="box">box</option>
@@ -253,11 +254,35 @@
       <button id="mode-scale">Resize [R]</button>
       <button id="mode-rotate">Rotate [E]</button>
       <span style="width:1px;height:20px;background:#2f3547"></span>
-      <button id="btn-cel" class="active">Cel-Shade + Ink</button>
+      <button id="btn-cel">Cel-Shade + Ink</button>
       <button id="btn-reset-pose">Reset Rig</button>
+      <button id="btn-help" style="margin-left:auto">? Help</button>
     </div>
     <div id="canvas-container">
       <div id="status-bar">Left-click part to select | Right-drag orbit | Middle-drag pan | Scroll zoom</div>
+      <div id="empty-card" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+        <div style="background:rgba(22,25,35,0.92);border:1px solid #353c52;border-radius:10px;padding:22px 26px;text-align:center;max-width:360px;pointer-events:auto;box-shadow:0 12px 32px rgba(0,0,0,0.45)">
+          <div style="font-size:16px;font-weight:700;color:#f7c525;margin-bottom:6px">3dsvg Studio</div>
+          <div style="font-size:13px;color:#9aa4bf;line-height:1.5;margin-bottom:16px">Build parametric 3D models & articulated rigs from lightweight text primitives.</div>
+          <div style="display:flex;gap:8px;justify-content:center">
+            <button id="btn-empty-sample" class="primary">Load Sample Mecha</button>
+            <button id="btn-empty-box">+ Add First Box</button>
+          </div>
+        </div>
+      </div>
+      <div id="help-modal" style="display:none;position:absolute;inset:0;background:rgba(12,14,20,0.82);align-items:center;justify-content:center;z-index:20">
+        <div style="background:#181b24;border:1px solid #48516b;border-radius:10px;padding:22px 26px;max-width:480px;width:90%;line-height:1.6;font-size:13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <strong style="color:#f7c525;font-size:15px">3dsvg Studio — Quick Guide</strong>
+            <button id="btn-close-help">Close</button>
+          </div>
+          <p style="color:#cfd6eb;margin-bottom:8px"><strong>Camera:</strong> Right-drag to Orbit &bull; Middle-drag to Pan &bull; Scroll to Zoom</p>
+          <p style="color:#cfd6eb;margin-bottom:8px"><strong>Gizmos:</strong> Click any part in 3D, then press <code>W</code> (Move), <code>R</code> (Resize), or <code>E</code> (Rotate X/Y/Z).</p>
+          <p style="color:#cfd6eb;margin-bottom:8px"><strong>Symmetry:</strong> Enable <code>mirror_x</code> to mirror a part across <code>X = 0</code> automatically.</p>
+          <p style="color:#cfd6eb;margin-bottom:8px"><strong>Materials:</strong> <code>0</code> Matte Armor, <code>1</code> Metallic Frame, <code>2</code> Emissive Glow.</p>
+          <p style="color:#cfd6eb"><strong>v4 Joints:</strong> Click <code>+ Joint</code> to create an articulated pivot, assign parts to it in the Inspector, and test poses with the Rig sliders.</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -313,9 +338,10 @@
             <input type="checkbox" id="inp-mirrorx"> mirror_x
           </label>
         </div>
-        <div class="field"><label>Extra (Dir / Segs)</label><input type="number" step="1" id="inp-extra"></div>
+        <div class="field"><label id="lbl-extra">Slope Dir (0-3)</label><input type="number" step="1" id="inp-extra"></div>
       </div>
 
+      <div class="field" style="margin-bottom:8px"><label>Attached Joint</label><select id="inp-joint"></select></div>
       <div class="row" style="margin-bottom:4px">
         <input type="color" id="inp-color" value="#f5f6fa" style="width:42px;height:28px;padding:2px">
         <div class="swatches" id="swatches"></div>
@@ -412,7 +438,7 @@ scene.add(gizmoHelper);
     let jointGroups = {};
     let jointPoses = {};
     let selectedLine = -1;
-    let celEnabled = true;
+    let celEnabled = false;
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
@@ -600,6 +626,12 @@ scene.add(gizmoHelper);
       }
 
       renderJointUI();
+  const ec = document.getElementById('empty-card');
+  if (ec) ec.style.display = parsedPrims.length === 0 ? 'flex' : 'none';
+  const jSel = document.getElementById('inp-joint');
+  if (jSel) {
+    jSel.innerHTML = Object.keys(jointGroups).map(k => `<option value="${k}">${k}</option>`).join('');
+  }
       if (syncText) document.getElementById('code-area').value = lines.join('\n');
       selectLine(selectedLine);
     }
@@ -636,6 +668,9 @@ scene.add(gizmoHelper);
   gizmo.attach(p.holder);
   gizmoHelper.visible = true;
       document.getElementById('inp-shape').value = p.shape;
+  updateFieldLabels(p.shape);
+  const jSel = document.getElementById('inp-joint');
+  if (jSel) jSel.value = p.joint;
       document.getElementById('inp-mat').value = String(p.matId);
       document.getElementById('inp-px').value = p.pos[0];
       document.getElementById('inp-py').value = p.pos[1];
@@ -747,8 +782,27 @@ function bindInspector() {
         selectedLine++;
       }
     }
+    const targetJoint = document.getElementById('inp-joint')?.value;
+    if (targetJoint && targetJoint !== p.joint) {
+      const lineStr = lines[p.lineIdx];
+      lines.splice(p.lineIdx, 1);
+      if (targetJoint === 'root') {
+        lines.unshift(lineStr);
+        selectedLine = 0;
+      } else {
+        const jIdx = lines.findIndex(l => l.trim().startsWith('joint ' + targetJoint + ' '));
+        if (jIdx >= 0) {
+          lines.splice(jIdx + 1, 0, lineStr);
+          selectedLine = jIdx + 1;
+        } else {
+          lines.push(lineStr);
+          selectedLine = lines.length - 1;
+        }
+      }
+    }
     rebuildScene(true);
   };
+  document.getElementById('inp-joint')?.addEventListener('change', apply);
   ["inp-shape", "inp-mat", "inp-px", "inp-py", "inp-pz", "inp-sx", "inp-sy", "inp-sz", "inp-roty", "inp-mirrorx", "inp-extra", "inp-color"].forEach(id => {
     document.getElementById(id).addEventListener("change", apply);
   });
@@ -889,6 +943,43 @@ camera.aspect = container.clientWidth / container.clientHeight;
 camera.updateProjectionMatrix();
 renderer.setSize(container.clientWidth, container.clientHeight);
 });
+
+function updateFieldLabels(shape) {
+  const lx = document.getElementById('lbl-sx');
+  const ly = document.getElementById('lbl-sy');
+  const lz = document.getElementById('lbl-sz');
+  const le = document.getElementById('lbl-extra');
+  const fz = document.getElementById('inp-sz').parentElement;
+  const fe = document.getElementById('inp-extra').parentElement;
+  fz.style.display = '';
+  fe.style.display = '';
+  if (shape === 'box' || shape === 'stairs') {
+    lx.textContent = 'Width'; ly.textContent = 'Height'; lz.textContent = 'Depth';
+    fe.style.display = 'none';
+  } else if (shape === 'wedge') {
+    lx.textContent = 'Width'; ly.textContent = 'Height'; lz.textContent = 'Depth'; le.textContent = 'Slope Dir (0-3)';
+  } else if (shape === 'cylinder' || shape === 'cone' || shape === 'dome') {
+    lx.textContent = 'Radius'; ly.textContent = 'Height'; le.textContent = 'Segments';
+    fz.style.display = 'none';
+  } else if (shape === 'frustum') {
+    lx.textContent = 'Bottom R'; ly.textContent = 'Top R'; lz.textContent = 'Height'; le.textContent = 'Segments';
+  } else if (shape === 'wing') {
+    lx.textContent = 'Span'; ly.textContent = 'Root Chord'; lz.textContent = 'Tip Chord'; le.textContent = 'Thickness';
+  } else {
+    lx.textContent = 'Param 1'; ly.textContent = 'Param 2'; lz.textContent = 'Param 3'; le.textContent = 'Extra';
+  }
+}
+
+document.getElementById('btn-sample').onclick = () => {
+  lines = DEFAULT_SAMPLE.split('\n');
+  selectedLine = -1;
+  rebuildScene(true);
+};
+document.getElementById('btn-empty-sample').onclick = () => document.getElementById('btn-sample').click();
+document.getElementById('btn-empty-box').onclick = () => document.getElementById('btn-new-box').click();
+document.getElementById('btn-help').onclick = () => { document.getElementById('help-modal').style.display = 'flex'; };
+document.getElementById('btn-close-help').onclick = () => { document.getElementById('help-modal').style.display = 'none'; };
+
 bindInspector();
 lines = [];
 rebuildScene(true);
