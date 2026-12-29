@@ -1,34 +1,47 @@
 Zero Engine Public Source License 1.1
 
-License steward: Zain Khan
-This is a source-available license, not an OSI-approved open source license.
+License steward: Zain Khan This is a source-available license, not an
+OSI-approved open source license.
 
 1. Grant
 
-You may use, reproduce, modify, and distribute this software, royalty-free, for any purpose, including commercially.
+You may use, reproduce, modify, and distribute this software, royalty-free, for
+any purpose, including commercially.
 
 2. The Condition
 
-If you publish a product that incorporates a modified version of this software, you must make your modifications publicly available under this same license.
+If you publish a product that incorporates a modified version of this software,
+you must make your modifications publicly available under this same license.
 
-"Publish" means making the product available to anyone other than you and your contractors — whether by distributing it (including paid distribution) or by making it accessible over a network (including web builds and networked servers).
+"Publish" means making the product available to anyone other than you and your
+contractors — whether by distributing it (including paid distribution) or by
+making it accessible over a network (including web builds and networked
+servers).
 
 3. What Counts as a Modification
 
-A modification is any change to this software's source, or any new file that extends or adapts it. Code that merely imports, calls, links against, or interfaces with this software is not a modification.
+A modification is any change to this software's source, or any new file that
+extends or adapts it. Code that merely imports, calls, links against, or
+interfaces with this software is not a modification.
 
 4. What You Keep Private
 
-Your own product code, assets, and services that are not modifications of this software remain yours. You are not required to disclose them.
+Your own product code, assets, and services that are not modifications of this
+software remain yours. You are not required to disclose them.
 
 5. Private Use
 
-Private forks, local builds, and internal testing do not trigger Section 2. The condition applies only when you publish.
+Private forks, local builds, and internal testing do not trigger Section 2. The
+condition applies only when you publish.
 
 6. No Warranty
 
-This software is provided "as is," without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, and non-infringement. The entire risk as to quality and performance is with you.
+This software is provided "as is," without warranty of any kind, express or
+implied, including merchantability, fitness for a particular purpose, and
+non-infringement. The entire risk as to quality and performance is with you.
 
 7. Limitation of Liability
 
-In no event shall the author or contributors be liable for any direct, indirect, incidental, special, or consequential damages arising out of the use of this software, even if advised of the possibility of such damages.
+In no event shall the author or contributors be liable for any direct,
+indirect, incidental, special, or consequential damages arising out of the use
+of this software, even if advised of the possibility of such damages.
