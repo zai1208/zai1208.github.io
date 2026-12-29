@@ -1,7 +1,8 @@
 Zero Engine Public Source License 1.1
 
-License steward: Zain Khan This is a source-available license, not an
-OSI-approved open source license.
+License steward: Zain Khan
+
+This is a source-available license, not an OSI-approved open source license.
 
 1. Grant
 
