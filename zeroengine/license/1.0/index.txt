@@ -192,7 +192,7 @@ If You distribute Covered Software in Executable Form then:
 
 You may create, modify, use, and distribute a Larger Work under terms of Your
 choice, provided that You comply with the requirements of this License for the
-Covered Software.Creating or privately modifying Covered Software, or
+Covered Software. Creating or privately modifying Covered Software, or
 incorporating Covered Software into a Larger Work solely for private
 development, testing, or internal use, does not by itself trigger the public
 availability requirements of this Section. However, whenever You distribute,
