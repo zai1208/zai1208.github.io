@@ -1,5 +1,6 @@
 Zero Engine Public Source License 1.0
 ==================================
+License Steward: Zain Khan
 
 1. Definitions
 --------------
