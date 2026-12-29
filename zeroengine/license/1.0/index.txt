@@ -1,3 +1,5 @@
+Superseded by v1.1 — see /license/1.1/. v1.0 has zero adopters and is retained for historical reference only.
+
 Zero Engine Public Source License 1.0
 ==================================
 License Steward: Zain Khan
