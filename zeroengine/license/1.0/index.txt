@@ -21,42 +21,33 @@ Zero Engine Public Source License 1.0
     Form, and Modifications of such Source Code Form, in each case
     including portions thereof.
 
-1.5. "Incompatible With Secondary Licenses"
-    means
-
-    (a) that the initial Contributor has attached the notice described
-        in Exhibit B to the Covered Software; or
-
-    (b) that the Covered Software was made available under the terms of
-        version 1.1 or earlier of the License, but not also under the
-        terms of a Secondary License.
-
-1.6. "Executable Form"
+1.5. "Executable Form"
     means any form of the work other than Source Code Form.
 
-1.7. "Larger Work"
+1.6. "Larger Work"
     means a work that combines Covered Software with other material, in 
     a separate file or files, that is not Covered Software.
 
-1.8. "License"
+1.7. "License"
     means this document.
 
-1.9. "Licensable"
+1.8. "Licensable"
     means having the right to grant, to the maximum extent possible,
     whether at the time of the initial grant or subsequently, any and
     all of the rights conveyed by this License.
 
-1.10. "Modifications"
+1.9. "Modifications"
     means any of the following:
 
     (a) any file in Source Code Form that results from an addition to,
         deletion from, or modification of the contents of Covered
         Software; or
 
-    (b) any new file in Source Code Form that contains any Covered
-        Software.
+    (b) any new file in Source Code Form that incorporates, extends, or
+    directly adapts Covered Software (rather than merely importing, calling, or
+    interfacing with it).
 
-1.11. "Patent Claims" of a Contributor
+1.10. "Patent Claims" of a Contributor
     means any patent claim(s), including without limitation, method,
     process, and apparatus claims, in any patent Licensable by such
     Contributor that would be infringed, but for the grant of the
@@ -64,16 +55,10 @@ Zero Engine Public Source License 1.0
     made, import, or transfer of either its Contributions or its
     Contributor Version.
 
-1.12. "Secondary License"
-    means either the GNU General Public License, Version 2.0, the GNU
-    Lesser General Public License, Version 2.1, the GNU Affero General
-    Public License, Version 3.0, or any later versions of those
-    licenses.
-
-1.13. "Source Code Form"
+1.11. "Source Code Form"
     means the form of the work preferred for making modifications.
 
-1.14. "You" (or "Your")
+1.12. "You" (or "Your")
     means an individual or a legal entity exercising rights under this
     License. For legal entities, "You" includes any entity that
     controls, is controlled by, or is under common control with You. For
@@ -83,7 +68,7 @@ Zero Engine Public Source License 1.0
     fifty percent (50%) of the outstanding shares or beneficial
     ownership of such entity.
 
-1.15. "Publicly Available"
+1.13. "Publicly Available"
     means made accessible to the general public through a publicly accessible
     distribution channel, such as an internet-accessible source code repository or
     website, without requiring payment, membership, registration, or individual
@@ -138,10 +123,9 @@ the notice requirements in Section 3.4).
 
 2.4. Subsequent Licenses
 
-No Contributor makes additional grants as a result of Your choice to
-distribute the Covered Software under a subsequent version of this
-License (see Section 10.2) or under the terms of a Secondary License (if
-permitted under the terms of Section 3.3).
+No Contributor makes additional grants as a result of Your choice to distribute
+the Covered Software under a subsequent version of this License (see Section
+10.2).
 
 2.5. Representation
 
@@ -188,26 +172,23 @@ If You distribute Covered Software in Executable Form then:
     license for the Executable Form does not attempt to limit or alter
     the recipients' rights in the Source Code Form under this License.
 
-### 3.3. Distribution and Deployment of a Larger Work
+3.3. Distribution and Deployment of a Larger Work
 
 You may create, modify, use, and distribute a Larger Work under terms of Your
 choice, provided that You comply with the requirements of this License for the
-Covered Software. Creating or privately modifying Covered Software, or
-incorporating Covered Software into a Larger Work solely for private
-development, testing, or internal use, does not by itself trigger the public
-availability requirements of this Section. However, whenever You distribute,
-publicly deploy, or otherwise make available a Larger Work to third parties
-that incorporates or uses Covered Software, You must make the Source Code Form
-of the Covered Software, including all Modifications made by You or to which
-You contribute, publicly available under the terms of this License. Such Source
-Code Form must be made available in a manner that permits any member of the
-public to access, obtain, inspect, and modify it without requiring payment,
-membership, registration, or other special permission. The obligation under
-this Section applies regardless of whether the Larger Work is distributed
-commercially or without charge, and whether it is made available in executable
-or other form. Nothing in this Section requires You to disclose the source code
-of independent material forming part of the Larger Work that is not Covered
-Software or a Modification thereof.
+Covered Software. Creating or privately modifying Covered Software—including in
+a private fork, local build, or internal test server—does not by itself require
+making source code Publicly Available. However, whenever You distribute or
+publicly deploy a Larger Work (including a browser export, itch.io web build,
+or networked/matchmaking server) that incorporates or uses Covered Software,
+You must make the Source Code Form of the Covered Software and all
+Modifications made by You or to which You contribute Publicly Available under
+this License (including via a publicly accessible repository or release link).
+This obligation applies regardless of whether the Larger Work is distributed
+commercially or without charge, or in executable or other form. Nothing in this
+Section requires You to disclose the source code of independent material in a
+Larger Work—such as game code, assets, or separate backend services—that is not
+Covered Software or a Modification thereof.
 
 3.4. Notices
 
@@ -357,19 +338,12 @@ modified version of this License if you rename the license and remove
 any references to the name of the license steward (except to note that
 such modified license differs from this License).
 
-10.4. Distributing Source Code Form that is Incompatible With Secondary
-Licenses
-
-If You choose to distribute Source Code Form that is Incompatible With
-Secondary Licenses under the terms of this version of the License, the
-notice described in Exhibit B of this License must be attached.
-
 Exhibit A - Source Code Form License Notice
 -------------------------------------------
 
   This Source Code Form is subject to the terms of the Zero Engine Public Source
   License, v. 1.0. If a copy of the license was not distributed with this
-  file, You can obtain one at http://zain-khan.dev/zeroengine/license/1.0.
+  file, You can obtain one at https://zain-khan.dev/zeroengine/license/1.0.
 
 If it is not possible or desirable to put the notice in a particular
 file, then You may include the notice in a location (such as a LICENSE
@@ -377,9 +351,3 @@ file in a relevant directory) where a recipient would be likely to look
 for such a notice.
 
 You may add additional accurate notices of copyright ownership.
-
-Exhibit B - "Incompatible With Secondary Licenses" Notice
----------------------------------------------------------
-
-  This Source Code Form is "Incompatible With Secondary Licenses", as
-  defined by the Zero Engine Public Source License, v. 1.0.
