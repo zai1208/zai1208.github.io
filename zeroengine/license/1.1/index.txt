@@ -19,6 +19,10 @@ contractors — whether by distributing it (including paid distribution) or by
 making it accessible over a network (including web builds and networked
 servers).
 
+"Publicly available" means accessible to anyone without payment, membership,
+registration, or individual authorization, via a public repository or release
+link.
+
 3. What Counts as a Modification
 
 A modification is any change to this software's source, or any new file that
